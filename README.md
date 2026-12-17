@@ -10,6 +10,11 @@
 </p>
 
 <p align="center">
+  <a href="https://trazxdxne.github.io/dot-arrow-cursors/"><img src="https://img.shields.io/badge/Live_Demo-Try_in_Browser-38BDF8?style=for-the-badge" alt="Try Live Demo" /></a>
+  <a href="https://github.com/trazxdxne/dot-arrow-cursors/releases/latest"><img src="https://img.shields.io/badge/Download-v1.0.0_ZIP-2563EB?style=for-the-badge" alt="Download Latest Release" /></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0284C7?style=flat-square" alt="Platform Windows 10/11" />
   <img src="https://img.shields.io/badge/Cursors-17%20Roles-14171F?style=flat-square" alt="17 Cursors" />
   <img src="https://img.shields.io/badge/HiDPI-32%20%E2%80%93%20128px-38BDF8?style=flat-square" alt="HiDPI 32-128px" />
@@ -52,7 +57,16 @@
 
 ## Installation
 
-### Option 1: PowerShell (Recommended, No Admin)
+### Option 1: Download Release ZIP (Easiest, No Git or Admin)
+
+1. Download `DotArrow-Cursors-v1.0.0.zip` from [GitHub Releases](https://github.com/trazxdxne/dot-arrow-cursors/releases/latest) and extract it.
+2. Right-click `Apply-Cursor.ps1` -> **Run with PowerShell**, or run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Apply-Cursor.ps1
+```
+
+### Option 2: PowerShell via Git (No Admin)
 
 ```powershell
 git clone https://github.com/trazxdxne/dot-arrow-cursors.git
@@ -62,7 +76,7 @@ powershell -ExecutionPolicy Bypass -File .\cursors\Apply-Cursor.ps1
 
 This copies the `.cur` and `.ani` files into `%LOCALAPPDATA%\Cursors\DotArrow`, registers the `DotArrow` scheme, and reloads system cursors immediately.
 
-### Option 2: `Install.inf`
+### Option 3: `Install.inf`
 
 1. Open the `cursors/` folder.
 2. Right-click `Install.inf` and choose **Install**.

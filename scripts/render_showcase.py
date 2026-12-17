@@ -277,6 +277,68 @@ def render_in_context():
     img.convert("RGB").save(os.path.join(ASSETS_DIR, "in-context.png"), optimize=True)
 
 
+def render_social_preview():
+    """1280x640 Open Graph / GitHub Social Preview image with safe margins."""
+    W, H = 1280, 640
+    img = Image.new("RGBA", (W, H), "#0B0F17")
+    d = ImageDraw.Draw(img, "RGBA")
+
+    # Right light accent strip
+    split = 740
+    d.rectangle([split, 0, W, H], fill="#F4F6F9")
+    draw_dot_grid(d, 0, 0, split, H, (32, 41, 58, 255), step=28)
+    draw_dot_grid(d, split, 0, W, H, (210, 218, 230, 255), step=28)
+    d.rectangle([0, 0, W, 6], fill="#38BDF8")
+    d.line([(split, 0), (split, H)], fill=(56, 189, 248, 120), width=2)
+
+    # Left typography inside GitHub's 64px safe border
+    x_pad = 72
+    d.text((x_pad, 92), "DotArrow", font=load_font("segoeuib.ttf", 72), fill="#F8FAFC")
+    d.text((x_pad, 174), "Cursors for Windows 11", font=load_font("segoeuib.ttf", 34), fill="#38BDF8")
+    d.text((x_pad, 236), "Minimal geometric dot-and-arrow cursor pack.", font=load_font("segoeui.ttf", 22), fill="#94A3B8")
+    d.text((x_pad, 268), "17 native HiDPI roles, 30fps animations, zero admin.", font=load_font("segoeui.ttf", 22), fill="#94A3B8")
+
+    # Feature chips
+    chips = ["32 - 128px HiDPI", "17 Cursors", "MIT Open Source"]
+    cx = x_pad
+    for text in chips:
+        bbox = d.textbbox((0, 0), text, font=FONT_LABEL_B)
+        bw = (bbox[2] - bbox[0]) + 28
+        d.rounded_rectangle([cx, 336, cx + bw, 374], radius=19, fill="#161D29", outline="#283449", width=1)
+        d.text((cx + 14, 345), text, font=FONT_LABEL_B, fill="#E2E8F0")
+        cx += bw + 12
+
+    # Bottom-left dark showcase strip
+    dark_items = [("arrow", "Arrow"), ("link", "Link"), ("working", "Working"), ("busy", "Wait"), ("move", "Move")]
+    tx = x_pad
+    for name, label in dark_items:
+        d.rounded_rectangle([tx, 418, tx + 114, 542], radius=16, fill="#141A24", outline="#253147", width=1)
+        paste_centered(img, cursor_img(name, 72, frame=4), tx + 57, 466)
+        bbox = d.textbbox((0, 0), label, font=FONT_LABEL)
+        d.text((tx + 57 - (bbox[2] - bbox[0]) // 2, 510), label, font=FONT_LABEL, fill="#94A3B8")
+        tx += 126
+
+    # Right panel large visual showcase
+    d.rounded_rectangle([split + 48, 72, W - 56, 368], radius=24, fill="#FFFFFF", outline="#DDE3EC", width=2)
+    rcx = (split + 48 + W - 56) // 2
+    paste_centered(img, cursor_img("arrow", 128), rcx - 122, 198)
+    paste_centered(img, cursor_img("link", 128), rcx + 122, 198)
+    d.text((split + 78, 314), "github.com/trazxdxne/dot-arrow-cursors", font=FONT_MONO, fill="#475569")
+
+    # Right bottom row
+    light_items = [("ns", "SizeNS"), ("ew", "SizeWE"), ("beam", "IBeam"), ("no", "No")]
+    lx = split + 48
+    cw = 98
+    for name, label in light_items:
+        d.rounded_rectangle([lx, 404, lx + cw, 542], radius=16, fill="#FFFFFF", outline="#DDE3EC", width=1)
+        paste_centered(img, cursor_img(name, 64), lx + cw // 2, 460)
+        bbox = d.textbbox((0, 0), label, font=FONT_LABEL)
+        d.text((lx + cw // 2 - (bbox[2] - bbox[0]) // 2, 508), label, font=FONT_LABEL, fill="#475569")
+        lx += cw + 14
+
+    img.convert("RGB").save(os.path.join(ASSETS_DIR, "social-preview.png"), optimize=True)
+
+
 def main():
     os.makedirs(ASSETS_DIR, exist_ok=True)
     render_hero()
@@ -287,6 +349,8 @@ def main():
     print("wrote assets/animations.gif")
     render_in_context()
     print("wrote assets/in-context.png")
+    render_social_preview()
+    print("wrote assets/social-preview.png")
 
 
 if __name__ == "__main__":

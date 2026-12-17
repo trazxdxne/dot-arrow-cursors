@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DotArrow Cursors — Live Playground for Windows 11</title>
+  <meta name="description" content="Try the minimal geometric DotArrow Windows 11 cursor pack live in your browser. 17 HiDPI cursors, 30fps animations, zero-admin PowerShell installer." />
+  <meta property="og:title" content="DotArrow Cursors for Windows 11" />
+  <meta property="og:description" content="Minimal geometric dot-and-arrow cursor pack with interactive live preview and one-click Windows 11 install." />
+  <meta property="og:image" content="https://trazxdxne.github.io/dot-arrow-cursors/assets/social-preview.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #141a24;
+      --border: #243044;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --btn: #2563eb;
+    }
+    body.light {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --border: #dde3ec;
+      --fg: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --btn: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+      cursor: url('cursors/dot_arrow.cur') 7 7, default;
+      transition: background 0.2s, color 0.2s;
+    }
+    a, button, .cur-link { cursor: url('cursors/dot_link.cur') 7 7, pointer; }
+    input, textarea, .cur-beam { cursor: url('cursors/dot_beam.cur') 16 16, text; }
+    .cur-cross { cursor: url('cursors/dot_cross.cur') 16 16, crosshair; }
+    .cur-help { cursor: url('cursors/dot_help.cur') 7 7, help; }
+    .cur-no { cursor: url('cursors/dot_no.cur') 16 16, not-allowed; }
+    .cur-ns { cursor: url('cursors/dot_ns.cur') 16 16, ns-resize; }
+    .cur-ew { cursor: url('cursors/dot_ew.cur') 16 16, ew-resize; }
+    .cur-nwse { cursor: url('cursors/dot_nwse.cur') 16 16, nwse-resize; }
+    .cur-nesw { cursor: url('cursors/dot_nesw.cur') 16 16, nesw-resize; }
+    .cur-move { cursor: url('cursors/dot_move.cur') 16 16, move; }
+    .cur-up { cursor: url('cursors/dot_up.cur') 16 3, n-resize; }
+    .cur-pen { cursor: url('cursors/dot_pen.cur') 7 7, default; }
+    .cur-pin { cursor: url('cursors/dot_pin.cur') 7 7, pointer; }
+    .cur-person { cursor: url('cursors/dot_person.cur') 7 7, pointer; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 64px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 4px 0 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; border: 1px solid var(--border);
+      background: var(--surface); color: var(--fg);
+    }
+    .btn.primary { background: var(--btn); color: #fff; border-color: transparent; }
+    .banner { width: 100%; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 28px; display: block; }
+    h2 { margin: 32px 0 12px; font-size: 1.25rem; }
+    .note { color: var(--muted); font-size: 0.95rem; margin: 0 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .tile {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 12px; text-align: center; transition: border-color 0.15s, transform 0.15s;
+    }
+    .tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .tile strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+    .tile span { font-size: 0.8rem; color: var(--muted); }
+    .sandbox {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    input.demo {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--fg); font-size: 0.95rem;
+    }
+    pre {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; overflow-x: auto; font-family: Consolas, monospace; font-size: 0.9rem;
+    }
+    .anim-wrap { display: flex; justify-content: center; }
+    .anim-wrap img { max-width: 100%; border-radius: 14px; border: 1px solid var(--border); }
+    footer { margin-top: 44px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+    footer a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>DotArrow Cursors</h1>
+        <p class="sub">Hover anywhere on this page to test the actual Windows <code>.cur</code> files live.</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="toggleTheme" type="button">Toggle Light / Dark</button>
+        <a class="btn" href="https://github.com/trazxdxne/dot-arrow-cursors">GitHub Repo</a>
+        <a class="btn primary" href="https://github.com/trazxdxne/dot-arrow-cursors/releases/latest">Download v1.0.0 ZIP</a>
+      </div>
+    </header>
+
+    <img class="banner" src="assets/hero.png" alt="DotArrow Cursors hero showcase" />
+
+    <h2>Interactive Cursor Playground</h2>
+    <p class="note">Move your mouse over each tile to feel the exact pointer silhouette and hotspot alignment.</p>
+    <div class="grid">
+      <div class="tile"><strong>Arrow</strong><span>Default pointer</span></div>
+      <div class="tile cur-link"><strong>Hand</strong><span>Link select</span></div>
+      <div class="tile cur-beam"><strong>IBeam</strong><span>Text select</span></div>
+      <div class="tile cur-cross"><strong>Crosshair</strong><span>Precision</span></div>
+      <div class="tile cur-help"><strong>Help</strong><span>Help select</span></div>
+      <div class="tile cur-no"><strong>No</strong><span>Unavailable</span></div>
+      <div class="tile cur-ns"><strong>SizeNS</strong><span>Vertical resize</span></div>
+      <div class="tile cur-ew"><strong>SizeWE</strong><span>Horizontal resize</span></div>
+      <div class="tile cur-nwse"><strong>SizeNWSE</strong><span>Diagonal NW-SE</span></div>
+      <div class="tile cur-nesw"><strong>SizeNESW</strong><span>Diagonal NE-SW</span></div>
+      <div class="tile cur-move"><strong>SizeAll</strong><span>Move</span></div>
+      <div class="tile cur-up"><strong>UpArrow</strong><span>Alternate select</span></div>
+      <div class="tile cur-pen"><strong>NWPen</strong><span>Handwriting</span></div>
+      <div class="tile cur-pin"><strong>Pin</strong><span>Location select</span></div>
+      <div class="tile cur-person"><strong>Person</strong><span>Person select</span></div>
+    </div>
+
+    <h2>Live UI Sandbox</h2>
+    <div class="sandbox">
+      <div>
+        <label for="demoInput" style="display:block;font-size:0.85rem;color:var(--muted);margin-bottom:6px;">Text Input (IBeam)</label>
+        <input id="demoInput" class="demo" type="text" value="dot_arrow.cur" />
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:8px;">
+        <a href="https://github.com/trazxdxne/dot-arrow-cursors" style="color:var(--accent);font-weight:600;">Hover link to inspect cyan core dot</a>
+        <span class="cur-no" style="color:#ef4444;font-size:0.9rem;">Hover disabled control (No cursor)</span>
+      </div>
+    </div>
+
+    <h2>Animated Loading Cursors</h2>
+    <p class="note">Browsers do not render Windows <code>.ani</code> files via CSS, so here are the actual 30fps animations.</p>
+    <div class="anim-wrap">
+      <img src="assets/animations.gif" alt="Animated AppStarting and Wait cursors" />
+    </div>
+
+    <h2>One-Command Install (Windows 10 / 11, No Admin)</h2>
+    <pre>git clone https://github.com/trazxdxne/dot-arrow-cursors.git
+cd dot-arrow-cursors
+powershell -ExecutionPolicy Bypass -File .\cursors\Apply-Cursor.ps1</pre>
+
+    <footer>
+      MIT License &middot; <a href="https://github.com/trazxdxne/dot-arrow-cursors">trazxdxne/dot-arrow-cursors</a>
+    </footer>
+  </div>
+  <script>
+    document.getElementById('toggleTheme').addEventListener('click', function () {
+      document.body.classList.toggle('light');
+    });
+  </script>
+</body>
+</html>
