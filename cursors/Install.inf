@@ -1,0 +1,52 @@
+[Version]
+signature="$CHICAGO$"
+
+[DefaultInstall]
+CopyFiles = Scheme.Cur
+AddReg    = Scheme.Reg
+
+[DestinationDirs]
+Scheme.Cur = 10,"%CUR_DIR%"
+
+[Scheme.Reg]
+HKCU,"Control Panel\Cursors\Schemes","%SCHEME_NAME%",,"%10%\%CUR_DIR%\%pointer%,%10%\%CUR_DIR%\%help%,%10%\%CUR_DIR%\%work%,%10%\%CUR_DIR%\%busy%,%10%\%CUR_DIR%\%cross%,%10%\%CUR_DIR%\%beam%,%10%\%CUR_DIR%\%pen%,%10%\%CUR_DIR%\%no%,%10%\%CUR_DIR%\%ns%,%10%\%CUR_DIR%\%ew%,%10%\%CUR_DIR%\%nwse%,%10%\%CUR_DIR%\%nesw%,%10%\%CUR_DIR%\%move%,%10%\%CUR_DIR%\%up%,%10%\%CUR_DIR%\%link%,%10%\%CUR_DIR%\%pin%,%10%\%CUR_DIR%\%person%"
+
+[Scheme.Cur]
+dot_arrow.cur
+dot_help.cur
+dot_working.ani
+dot_busy.ani
+dot_cross.cur
+dot_beam.cur
+dot_pen.cur
+dot_no.cur
+dot_ns.cur
+dot_ew.cur
+dot_nwse.cur
+dot_nesw.cur
+dot_move.cur
+dot_up.cur
+dot_link.cur
+dot_pin.cur
+dot_person.cur
+
+[Strings]
+CUR_DIR     = "Cursors\DotArrow"
+SCHEME_NAME = "DotArrow"
+pointer = "dot_arrow.cur"
+help    = "dot_help.cur"
+work    = "dot_working.ani"
+busy    = "dot_busy.ani"
+cross   = "dot_cross.cur"
+beam    = "dot_beam.cur"
+pen     = "dot_pen.cur"
+no      = "dot_no.cur"
+ns      = "dot_ns.cur"
+ew      = "dot_ew.cur"
+nwse    = "dot_nwse.cur"
+nesw    = "dot_nesw.cur"
+move    = "dot_move.cur"
+up      = "dot_up.cur"
+link    = "dot_link.cur"
+pin     = "dot_pin.cur"
+person  = "dot_person.cur"
